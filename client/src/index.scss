@@ -59,9 +59,9 @@ body {
 *:hover {
   color: white;
 }
-$sectionList: About, Skills, Projects, Contact;
-$sectionSelectorList: about, skills, projects, contact;
-*:is(#about, #skills, #projects, #contact) {
+$sectionList: About, Experience, Skills, Projects, Contact;
+$sectionSelectorList: about, experience, skills, projects, contact;
+*:is(#about, #experience, #skills, #projects, #contact) {
   padding-top: 50px;
   position: relative;
 }

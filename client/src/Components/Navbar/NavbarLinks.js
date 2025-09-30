@@ -1,65 +1,37 @@
 import React, { useState } from "react";
 
+const navLinks = [
+  { name: "about", label: "About" },
+  { name: "experience", label: "experience" },
+  { name: "skills", label: "Skills & Tools" },
+  { name: "projects", label: "Projects" },
+  { name: "contact", label: "Contact" },
+];
 const NavbarLinks = ({ setHamburgerOpen }) => {
-  const [activeLink, setActiveLink] = useState({
-    about: false,
-    skills: false,
-    projects: false,
-    contact: false,
-  });
-  const highlighted = (e) => {
+  const [activeLink, setActiveLink] = useState("");
+  const handleClickLink = (e) => {
     const href = e.target.href.split("/");
     const hash = href[href.length - 1];
-    setActiveLink({
-      about: false,
-      skills: false,
-      projects: false,
-      contact: false,
-      [hash.substring(1)]: true,
-    });
+    setActiveLink(hash.substring(1));
     setHamburgerOpen &&
       setTimeout(() => {
         setHamburgerOpen((prev) => !prev);
       }, 500);
   };
+
   return (
     <ul className="navbar-links">
-      <li>
-        <a
-          href="#about"
-          onClick={highlighted}
-          className={activeLink?.about ? "highlighted" : null}
-        >
-          About
-        </a>
-      </li>
-      <li>
-        <a
-          href="#skills"
-          onClick={highlighted}
-          className={activeLink?.skills ? "highlighted" : null}
-        >
-          Skills & Tools
-        </a>
-      </li>
-      <li>
-        <a
-          href="#projects"
-          onClick={highlighted}
-          className={activeLink?.projects ? "highlighted" : null}
-        >
-          Projects
-        </a>
-      </li>
-      <li>
-        <a
-          href="#contact"
-          onClick={highlighted}
-          className={activeLink?.contact ? "highlighted" : null}
-        >
-          Contact
-        </a>
-      </li>
+      {navLinks.map((link) => (
+        <li key={"navigation_link_" + link.name}>
+          <a
+            href={`#${link.name}`}
+            onClick={handleClickLink}
+            className={activeLink === link.name ? "highlighted" : null}
+          >
+            {link.label}
+          </a>
+        </li>
+      ))}
     </ul>
   );
 };

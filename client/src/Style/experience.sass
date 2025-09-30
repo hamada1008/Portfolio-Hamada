@@ -1,0 +1,56 @@
+@use "sass:math"
+:root
+    --experience-text: rgb(255, 255, 255, 0.8)
+    --experience-bg: rgba(94, 234, 212,0.6)
+#experience
+    .experience-container
+        display: flex
+        flex-direction: column
+        gap: 25px
+        *
+            text-decoration: none
+        .experience-item
+            border-radius: 50px
+            display: flex
+            flex-direction: row
+            gap: 15px
+            margin-inline: 10vw
+            padding: 30px 50px
+            transition: background 250ms ease-out
+            &-duration
+                color: var(--experience-text)
+                min-width: 250px
+                margin-top: 5px
+            &-main
+                display: flex
+                flex-direction: column
+                gap: 20px
+                &-title
+                    font-size: 1.2rem
+                    font-weight: 600
+                    display: flex
+                    flex-direction: row
+                    align-items: center
+                    color: var(--experience-text)
+                &-description
+                    line-height: 1.6
+                &-link
+                    transition: all 150ms ease-in
+                &-technologies
+                    display: flex
+                    flex-flow: row wrap
+                    gap: 8px
+                    div
+                        font-size: 0.9em
+                        background-color: var(--experience-bg)
+                        padding: 5px 10px
+                        color: white
+                        border-radius: 20px
+            &:hover
+                background: rgba(43, 40, 40, 0.8)
+                .experience-item-main-title > span
+                    color: var(--secondary-header-color)
+                .experience-item-main-link
+                    transform: translateY(-5px)
+                    &-icon
+                        fill: var(--secondary-header-color)

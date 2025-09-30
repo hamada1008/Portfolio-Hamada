@@ -9,6 +9,7 @@ import ProjectSection from "./Components/Projects/ProjectSection";
 import Contact from "./Components/Contact/Contact";
 import Footer from "./Components/Footer/Footer";
 import RedirectComponent from "./Components/Redirect/RedirectComponent";
+import Experience from "./Components/Experience/Experience";
 
 function App() {
   const [loaded, setLoaded] = useState(false);
@@ -29,6 +30,7 @@ function App() {
           <>
             <Navbar />
             <About />
+            <Experience />
             <Skills />
             <ProjectSection />
             <Contact />
