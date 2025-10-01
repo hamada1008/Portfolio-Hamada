@@ -9,12 +9,21 @@
   margin-top:20px;
 }
 .project-container {
-  display: grid;
-  grid-template: 50% 50%/40% 20% 40%;
-  height: 45vw;
-  place-items: center;
+  //old w/ 5 projects including mobile
+  // display: grid;
+  // grid-template: 50% 50%/40% 20% 40%;
+  // height: 45vw;
+  // place-items: center;
+  display: flex;
+  flex-flow:row wrap;
+  align-items: center;
+  gap:20px;
+  margin: 20px 5vw;
 }
 .project {
+  //new
+  flex:1;
+  //end new
   position: relative;
   max-width: 95%;
   margin: 10px 0;

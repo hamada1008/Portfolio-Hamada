@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import "../../Style/loader.scss";
+const displayName = Math.random() > 0.5 ? "HAMADA" : "OUSSAMA";
 const Loader = () => {
   const hovered = useRef(false);
   const flipIt = (e) => {
@@ -19,7 +20,7 @@ const Loader = () => {
       <div id="stars"></div>
       <div id="stars2"></div>
       <div id="stars3"></div>
-      {"HAMADA".split("").map((el) => (
+      {displayName.split("").map((el) => (
         <span
           className="loader-name loader-name-animated glow-animation"
           key={Math.random()}

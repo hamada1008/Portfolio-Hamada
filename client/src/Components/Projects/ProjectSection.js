@@ -15,7 +15,7 @@ const ProjectSection = () => {
     >
       <section id="projects">
         <h1 className="section-header">
-          {`My Projects`.split("").map((el, index) => (
+          {`My Personal Projects`.split("").map((el, index) => (
             <SectionHeader key={index} el={el} />
           ))}
         </h1>

@@ -7,6 +7,7 @@
         display: flex
         flex-direction: column
         gap: 25px
+        margin-inline: 5vw
         *
             text-decoration: none
         .experience-item
@@ -14,7 +15,6 @@
             display: flex
             flex-direction: row
             gap: 15px
-            margin-inline: 10vw
             padding: 30px 50px
             transition: background 250ms ease-out
             &-duration
@@ -28,14 +28,13 @@
                 &-title
                     font-size: 1.2rem
                     font-weight: 600
-                    display: flex
-                    flex-direction: row
-                    align-items: center
                     color: var(--experience-text)
+                    line-height: 1.8
                 &-description
                     line-height: 1.6
                 &-link
-                    transition: all 150ms ease-in
+                    &-icon
+                        transition: all 150ms ease-in
                 &-technologies
                     display: flex
                     flex-flow: row wrap
@@ -51,6 +50,12 @@
                 .experience-item-main-title > span
                     color: var(--secondary-header-color)
                 .experience-item-main-link
-                    transform: translateY(-5px)
                     &-icon
                         fill: var(--secondary-header-color)
+                        transform: translateY(-5px)
+
+@media only screen and (max-width: 1050px)
+    .experience-item
+        flex-direction: column !important
+        &-duration
+            width: fit-content !important

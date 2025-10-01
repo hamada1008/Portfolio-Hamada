@@ -10,7 +10,7 @@
 .contact {
   &-container {
     width: 95%;
-    min-height: 500px;
+    min-height: 400px;
     max-height: fit-content;
     @include flex-box;
   }
@@ -237,8 +237,14 @@ form:hover {
   box-shadow: 1px 40px 30px -30px var(--secondary-bg-color);
 }
 .contact-sections {
-  perspective: 500px;
+  perspective: 400px;
   perspective-origin: top center;
+}
+.contact-container {
+  height: 400px;
+  width: 50vw;
+  margin-inline:auto;
+  height:fit-content
 }
 
 .sending-form-animation {
@@ -271,6 +277,7 @@ form:hover {
       border-right: none;
       border-bottom: 3px double teal;
       padding-bottom: 20px;
+      margin-inline: 20vw
     }
   }
   form {

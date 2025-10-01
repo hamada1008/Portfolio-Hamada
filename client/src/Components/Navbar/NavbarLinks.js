@@ -1,12 +1,7 @@
-import React, { useState } from "react";
+import React, { useCallback, useState } from "react";
+import navbarItems from "../../Constants/navbarItems";
+import useSectionObserver from "../../Modules/useSectionObserver";
 
-const navLinks = [
-  { name: "about", label: "About" },
-  { name: "experience", label: "experience" },
-  { name: "skills", label: "Skills & Tools" },
-  { name: "projects", label: "Projects" },
-  { name: "contact", label: "Contact" },
-];
 const NavbarLinks = ({ setHamburgerOpen }) => {
   const [activeLink, setActiveLink] = useState("");
   const handleClickLink = (e) => {
@@ -18,10 +13,24 @@ const NavbarLinks = ({ setHamburgerOpen }) => {
         setHamburgerOpen((prev) => !prev);
       }, 500);
   };
+  const handleChangeSection = useCallback(
+    (sectionID) => {
+      if (
+        (!activeLink && sectionID === navbarItems.at(0).name) ||
+        sectionID === activeLink
+      )
+        return;
+      setActiveLink(sectionID);
+      window.history.replaceState(null, "", `#${sectionID}`);
+    },
+    [activeLink]
+  );
+
+  useSectionObserver(handleChangeSection);
 
   return (
     <ul className="navbar-links">
-      {navLinks.map((link) => (
+      {navbarItems.map((link) => (
         <li key={"navigation_link_" + link.name}>
           <a
             href={`#${link.name}`}

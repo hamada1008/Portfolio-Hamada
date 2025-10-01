@@ -1,4 +1,3 @@
-import React from "react";
 const ExperienceItem = ({
   duration,
   title,
@@ -17,9 +16,9 @@ const ExperienceItem = ({
             <span>{title}</span>
             <span>&nbsp;·&nbsp;</span>
             <span>{company}</span>
-            <div className="experience-item-main-link">
+            <span className="experience-item-main-link">
               <ArrowSvg />
-            </div>
+            </span>
           </div>
           <div className="experience-item-main-description">{description}</div>
           <div className="experience-item-main-technologies">

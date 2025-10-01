@@ -24,7 +24,7 @@ const currentSkills = [
   "Mongoose",
   "PostgresSQL",
   "Sequelize",
-  "JWT",
+  "Prisma",
   "RESTApi",
   "Jest",
   "Mocha",
