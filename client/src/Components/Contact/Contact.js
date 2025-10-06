@@ -7,6 +7,7 @@ import SectionHeader from "../../Modules/SectionHeader";
 import ContactSvg from "./ContactSvg";
 import inputValidator from "../../Modules/contactInputValidator";
 import ContactErrorTooltip from "./ContactErrorTooltip";
+import contact from "../../Constants/contact";
 
 export const ACTION_TYPES = {
   nameChanged: "nameChanged",
@@ -20,8 +21,8 @@ export const ACTION_TYPES = {
   resetInputs: "resetInputs",
 };
 const Contact = () => {
-  const [email, setEmail] = useState("oussamahamada@yahoo.com");
-  const [emailClassName, setEmailClassName] = useState("clipboard");
+  const [email, setEmail] = useState(contact.email);
+  // const [emailClassName, setEmailClassName] = useState("clipboard");
   const [contactStatus, setContactStatus] = useState("idle");
   const [sendingAnimationStatus, setSendingAnimationStatus] = useState(false);
   const [errorShown, setErrorShown] = useState(false);
@@ -102,23 +103,23 @@ const Contact = () => {
         return state;
     }
   }
-  const listMouseOver = () => {
-    setEmail("Copy to clipboard");
-    setEmailClassName("clipboard clipboard-animated");
-  };
-  const listMouseOut = () => {
-    setEmail("oussamahamada@yahoo.com");
-    setEmailClassName("clipboard clipboard-animated");
-    setTimeout(() => {
-      setEmailClassName("clipboard");
-    }, 1100);
-  };
-  const handleEmailCopy = async (e) => {
-    navigator.clipboard
-      .writeText("oussamahamada@yahoo.com")
-      .then(() => null)
-      .catch(() => null);
-  };
+  // const listMouseOver = () => {
+  //   setEmail("Copy to clipboard");
+  //   setEmailClassName("clipboard clipboard-animated");
+  // };
+  // const listMouseOut = () => {
+  //   setEmail("oussamahamada@yahoo.com");
+  //   setEmailClassName("clipboard clipboard-animated");
+  //   setTimeout(() => {
+  //     setEmailClassName("clipboard");
+  //   }, 1100);
+  // };
+  // const handleEmailCopy = async (e) => {
+  //   navigator.clipboard
+  //     .writeText("oussamahamada@yahoo.com")
+  //     .then(() => null)
+  //     .catch(() => null);
+  // };
   const sendEmail = (e) => {
     e.preventDefault();
     const url =
@@ -162,8 +163,7 @@ const Contact = () => {
                 looking forward to hear from you!
               </p>
               <p className="about-para" id="about-para-2">
-                You can shoot me an email or directly call me on my phone
-                number!
+                Feel free to email me or directly call me on my phone number!
               </p>
             </div>
             <ul className="contact-info">
@@ -171,107 +171,121 @@ const Contact = () => {
                 <i className="fas fa-phone-square"></i>
                 <a href="tel:+216 58 691 125">+216 58 691 125</a>
               </li>
-              <div
-                onClick={handleEmailCopy}
-                onMouseOver={listMouseOver}
-                onMouseOut={listMouseOut}
+              <li
+              // onClick={handleEmailCopy}
+              // onMouseOver={listMouseOver}
+              // onMouseOut={listMouseOut}
               >
-                <li className={emailClassName}>
+                <a href={`mailto:${contact.email}`}>
                   <i className="fas fa-envelope"></i>
                   <span>{email}</span>
-                </li>
-              </div>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={contact.linkedIn}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i className="fab fa-linkedin"></i>
+                  <span>{contact.linkedIn}</span>
+                </a>
+              </li>
             </ul>
           </div>
-          <div className="contact-sections">
-            <h3>Or you can fill in your info in the form below</h3>
-            <form onSubmit={sendEmail} onFocus={formFocused}>
-              <div>
-                <label>Name || Company: </label>
-                <input
-                  id="nameInput"
-                  ref={carAnimation}
-                  value={inputState.name}
-                  type="text"
-                  name="name"
-                  placeholder="Name"
-                  onChange={(e) =>
-                    dispatch({
-                      type: ACTION_TYPES.nameChanged,
-                      payload: e.target.value,
-                    })
-                  }
-                />
-                {errorShown && inputState.error.name && (
-                  <ContactErrorTooltip content={inputState.error.name} />
-                )}
-              </div>
-              <div>
-                <label>Email: </label>
-                <input
-                  value={inputState.email}
-                  type="text"
-                  name="email"
-                  placeholder="Email"
-                  onChange={(e) =>
-                    dispatch({
-                      type: ACTION_TYPES.emailChanged,
-                      payload: e.target.value,
-                    })
-                  }
-                />
-                {errorShown && inputState.error.email && (
-                  <ContactErrorTooltip content={inputState.error.email} />
-                )}
-              </div>
-              <div>
-                <label>Subject: </label>
-                <input
-                  value={inputState.subject}
-                  type="text"
-                  name="subject"
-                  placeholder="Subject"
-                  onChange={(e) =>
-                    dispatch({
-                      type: ACTION_TYPES.subjectChanged,
-                      payload: e.target.value,
-                    })
-                  }
-                />
-                {errorShown && inputState.error.subject && (
-                  <ContactErrorTooltip content={inputState.error.subject} />
-                )}
-              </div>
-              <div>
-                <label>Message: </label>
-                <textarea
-                  value={inputState.message}
-                  name="message"
-                  placeholder="I would like to say something"
-                  spellCheck="true"
-                  wrap="soft"
-                  onChange={(e) =>
-                    dispatch({
-                      type: ACTION_TYPES.messageChanged,
-                      payload: e.target.value,
-                    })
-                  }
-                ></textarea>
-                {errorShown && inputState.error.message && (
-                  <ContactErrorTooltip content={inputState.error.message} />
-                )}
-              </div>
-              <div>
-                <button>Send</button>
-              </div>
-            </form>
-          </div>
-        </div>
-        <div className="sending-form-animation">
-          {sendingAnimationStatus && (
-            <ContactStatusIndicator contactStatus={contactStatus} />
+          {false && (
+            <div className="contact-sections">
+              <h3>Or you can fill in your info in the form below</h3>
+              <form onSubmit={sendEmail} onFocus={formFocused}>
+                <div>
+                  <label>Name || Company: </label>
+                  <input
+                    id="nameInput"
+                    ref={carAnimation}
+                    value={inputState.name}
+                    type="text"
+                    name="name"
+                    placeholder="Name"
+                    onChange={(e) =>
+                      dispatch({
+                        type: ACTION_TYPES.nameChanged,
+                        payload: e.target.value,
+                      })
+                    }
+                  />
+                  {errorShown && inputState.error.name && (
+                    <ContactErrorTooltip content={inputState.error.name} />
+                  )}
+                </div>
+                <div>
+                  <label>Email: </label>
+                  <input
+                    value={inputState.email}
+                    type="text"
+                    name="email"
+                    placeholder="Email"
+                    onChange={(e) =>
+                      dispatch({
+                        type: ACTION_TYPES.emailChanged,
+                        payload: e.target.value,
+                      })
+                    }
+                  />
+                  {errorShown && inputState.error.email && (
+                    <ContactErrorTooltip content={inputState.error.email} />
+                  )}
+                </div>
+                <div>
+                  <label>Subject: </label>
+                  <input
+                    value={inputState.subject}
+                    type="text"
+                    name="subject"
+                    placeholder="Subject"
+                    onChange={(e) =>
+                      dispatch({
+                        type: ACTION_TYPES.subjectChanged,
+                        payload: e.target.value,
+                      })
+                    }
+                  />
+                  {errorShown && inputState.error.subject && (
+                    <ContactErrorTooltip content={inputState.error.subject} />
+                  )}
+                </div>
+                <div>
+                  <label>Message: </label>
+                  <textarea
+                    value={inputState.message}
+                    name="message"
+                    placeholder="I would like to say something"
+                    spellCheck="true"
+                    wrap="soft"
+                    onChange={(e) =>
+                      dispatch({
+                        type: ACTION_TYPES.messageChanged,
+                        payload: e.target.value,
+                      })
+                    }
+                  ></textarea>
+                  {errorShown && inputState.error.message && (
+                    <ContactErrorTooltip content={inputState.error.message} />
+                  )}
+                </div>
+                <div>
+                  <button>Send</button>
+                </div>
+              </form>
+            </div>
           )}
         </div>
+        {false && (
+          <div className="sending-form-animation">
+            {sendingAnimationStatus && (
+              <ContactStatusIndicator contactStatus={contactStatus} />
+            )}
+          </div>
+        )}
       </section>
     </ScrollAnimation>
   );

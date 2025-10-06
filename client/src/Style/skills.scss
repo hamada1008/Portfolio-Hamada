@@ -3,19 +3,27 @@ $url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_
   "https://upload.wikimedia.org/wikipedia/commons/9/96/Sass_Logo_Color.svg",
   "https://upload.wikimedia.org/wikipedia/commons/d/d4/Javascript-shield.svg",
   "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
-  "../Assets/RN.png", "../Assets/RN.png",
+  "../Assets/RN.png", "../Assets/RN.png", "../Assets/react-query.svg",
   "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
   "https://upload.wikimedia.org/wikipedia/commons/b/b2/Bootstrap_logo.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/materialui/materialui-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg",
   "https://upload.wikimedia.org/wikipedia/commons/d/d9/Node.js_logo.svg",
   "../Assets/express.svg", "https://www.passportjs.org/images/logo.svg",
   "../Assets/socket-io.svg",
   "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
-  "https://jwt.io/img/pic_logo.svg", "../Assets/rest.png",
+  "https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/mongoose/mongoose.png",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sequelize/sequelize-original.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg", "../Assets/rest.png",
   "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg",
-  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mocha/mocha-plain.svg";
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mocha/mocha-plain.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-plain.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-plain.svg",
+  "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original-wordmark.svg";
 
 #skills {
-  height: 490px;
+  height: 570px;
 }
 
 .skills-container {
@@ -25,6 +33,7 @@ $url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_
   align-items: center;
   height: 100%;
   width: 97%;
+  padding-top: 25px
 }
 
 .skillImg {
@@ -35,16 +44,16 @@ $url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_
   text-align: center;
 }
 
-@for $i from 1 through 18 {
+@for $i from 1 through 27 {
   .skillImg:nth-of-type(#{$i}) {
     &::before {
       content: "";
       background: url("#{nth($url, $i)}");
-      width: 70%;
+      width: 60%;
       aspect-ratio: 1;
       background-size: 100% 100%;
       left: 0;
-      transform: translate(19%, -10%);
+      transform: translate(33%, -10%);
       bottom: calc(25px + 0.5rem);
       position: absolute;
       @if $i == 1 {
@@ -58,11 +67,11 @@ $url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_
       }
       @if $i == 6 {
         clip-path: inset(0 0 14% 0);
-        transform: translateX(19%);
+        transform: translateX(34%);
       }
       @if $i == 7 {
         clip-path: inset(0 0 14% 0);
-        transform: translateX(19%);
+        transform: translateX(34%);
       }
     }
   }
@@ -127,3 +136,12 @@ $url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_
     font-size: 2rem;
   }
 }
+  @media only screen and (max-width: 759px) {
+    #skills {
+      height:fit-content !important;
+      .skillImg {
+        font-size:0.75rem;
+        margin-block:50px !important;
+      }
+    }
+  }

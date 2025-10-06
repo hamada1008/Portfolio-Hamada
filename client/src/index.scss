@@ -10,7 +10,8 @@ html,
 .detail-offcanvas {
   scroll-behavior: smooth;
   &::-webkit-scrollbar {
-    width: 1vw;
+    width: 10px;
+    height: 10px;
   }
   &::-webkit-scrollbar-thumb {
     background: linear-gradient(
@@ -59,9 +60,9 @@ body {
 *:hover {
   color: white;
 }
-$sectionList: About, Skills, Projects, Contact;
-$sectionSelectorList: about, skills, projects, contact;
-*:is(#about, #skills, #projects, #contact) {
+$sectionList: About, Experience, Skills, Projects, Contact;
+$sectionSelectorList: about, experience, skills, projects, contact;
+*:is(#about, #experience, #skills, #projects, #contact) {
   padding-top: 50px;
   position: relative;
 }
@@ -72,9 +73,10 @@ $sectionSelectorList: about, skills, projects, contact;
     top: 15%;
     left: 5%;
     opacity: 0.3;
-    font-size: 12rem;
+    font-size: 10rem;
     z-index: -10;
     overflow: hidden;
+    max-width: 90vw;
     color: rgba(70, 61, 61, 0.295);
     @include longShadow(rgba(70, 61, 61));
   }
@@ -95,5 +97,12 @@ $sectionSelectorList: about, skills, projects, contact;
     ##{nth($sectionSelectorList, $i)}::before {
       font-size: 26vw !important;
     }
+  }
+  *:is(#about, #experience, #skills, #projects, #contact) {
+    padding-top: 10px
+  }
+  .section-header {
+    font-size:1.8rem !important;
+    margin-bottom: 15px
   }
 }

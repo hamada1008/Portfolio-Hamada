@@ -3,28 +3,36 @@ import ScrollAnimation from "react-animate-on-scroll";
 import SectionHeader from "../../Modules/SectionHeader";
 import "../../Style/skills.scss";
 
+const currentSkills = [
+  "HTML",
+  "CSS",
+  "SASS",
+  "JavaScript",
+  "TypeScript",
+  "React",
+  "React Native",
+  "React Query",
+  "Redux",
+  "Bootstrap",
+  "Material UI",
+  "Tailwind CSS",
+  "NodeJs",
+  "Express",
+  "Passport",
+  "Socket IO",
+  "MongoDB",
+  "Mongoose",
+  "PostgresSQL",
+  "Sequelize",
+  "Prisma",
+  "RESTApi",
+  "Jest",
+  "Mocha",
+  "Git",
+  "Docker",
+  "AWS EC2",
+];
 const Skills = () => {
-  const currentSkills = [
-    "HTML",
-    "CSS",
-    "SASS",
-    "JavaScript",
-    "TypeScript",
-    "React",
-    "React Native",
-    "Redux",
-    "Bootstrap",
-    "NodeJs",
-    "Express",
-    "Passport",
-    "Socket IO",
-    "MongoDB",
-    "JWT",
-    "RESTApi",
-    "Jest",
-    "Mocha",
-  ];
-
   return (
     <ScrollAnimation
       animateIn="fadeInLeft"
