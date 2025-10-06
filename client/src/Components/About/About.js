@@ -1,7 +1,7 @@
 import React from "react";
-import resumeHref from "../../Constants/resume";
 import Typewriter from "typewriter-effect";
 import "../../Style/about.scss";
+import contact from "../../Constants/contact";
 
 const yearsOfExperience = Math.floor(new Date().getFullYear() - 2022);
 
@@ -18,27 +18,23 @@ const About = () => {
         </div>
         <div className="more-details">
           <span className="my-type">
-            I'm a&nbsp;
-            <span className="my-type-span">
-              <Typewriter
-                options={{
-                  strings: [
-                    "Full Stack JavaScript",
-                    "Front-end w/ React",
-                    "Back-end w/ Node",
-                  ],
-                  delay: 50,
-                  autoStart: true,
-                  loop: true,
-                  deleteSpeed: 20,
-                  pauseFor: 3000,
-                  wrapperClassName: "my-type-span",
-                }}
-              />
-            </span>
+            <span>I'm a </span>
+            <Typewriter
+              options={{
+                strings: [
+                  "Full Stack JavaScript",
+                  "Front-end w/ React",
+                  "Back-end w/ Node",
+                ],
+                delay: 50,
+                autoStart: true,
+                loop: true,
+                deleteSpeed: 20,
+                pauseFor: 3000,
+              }}
+            />
             <span>
-              &nbsp;Web Developer with over {yearsOfExperience} years of
-              experience.
+              Web Developer with over {yearsOfExperience} years of experience.
             </span>
           </span>
           <p className="about-para" id="about-para-1">
@@ -64,8 +60,12 @@ const About = () => {
           <div className="resume-details" id="about-para-4">
             <p>
               You can read more about me in{" "}
-              <a href={resumeHref} target="_blank" rel="noopener noreferrer">
-                My Resume.PDF
+              <a
+                href={contact.resume}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                My Resume
               </a>
             </p>
           </div>

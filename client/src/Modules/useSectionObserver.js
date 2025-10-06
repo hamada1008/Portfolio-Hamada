@@ -26,7 +26,7 @@ const useSectionObserver = (onElementVisible) => {
     return () => {
       observer.disconnect();
     };
-  }, [onElementVisible]);
+  }, []);
 };
 
 export default useSectionObserver;

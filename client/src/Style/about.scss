@@ -120,20 +120,19 @@
   text-align: justify;
   line-height: 3ch;
   transition: all 0.5 ease;
+  .my-type {
+    text-align: left;
+  }
 }
 
 .my-type {
   font-weight: bold;
-  text-align: left;
-  display: flex;
-  flex-flow: row wrap;
-  height: 50px;
-}
-
-.my-type-span {
-  font-weight: bold;
-  position: relative;
-  color: var(--secondary-header-color);
+  .Typewriter {
+    font-weight: bold;
+    color: var(--secondary-header-color);
+    display:inline;
+    width: fit-content;
+  }
 }
 
 .more-details p {
@@ -145,6 +144,7 @@
 }
 .resume-details a {
   font-weight: bold;
+  color: var(--secondary-header-color) !important
 }
 .about-para {
   opacity: 0;
@@ -230,7 +230,7 @@
     width: 80%;
   }
   .more-details {
-    font-size: 1rem;
+    font-size: 0.8rem;
     padding: 0;
     transform: none;
     width: fit-content;

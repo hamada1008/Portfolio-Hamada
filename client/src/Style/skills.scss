@@ -136,3 +136,12 @@ $url: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/HTML5_logo_and_
     font-size: 2rem;
   }
 }
+  @media only screen and (max-width: 759px) {
+    #skills {
+      height:fit-content !important;
+      .skillImg {
+        font-size:0.75rem;
+        margin-block:50px !important;
+      }
+    }
+  }

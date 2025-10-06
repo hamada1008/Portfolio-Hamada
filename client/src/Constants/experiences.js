@@ -55,7 +55,6 @@ const experiences = [
       "Google Maps API",
       "Redux",
       "Passport",
-      "Axios",
     ],
   },
 ];
